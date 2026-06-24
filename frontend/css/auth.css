@@ -1,0 +1,283 @@
+/* =========================================================
+   AgroAI — auth.css
+   Authentication pages (login & register)
+   ========================================================= */
+
+/* ── Auth Layout ── */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+}
+
+/* Left: Image Panel */
+.auth-visual {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(13,32,16,.9), rgba(36,89,41,.75)),
+    url("../assets/fresh-vegetables.jpg") center / cover no-repeat;
+}
+.auth-visual-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.auth-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(13,32,16,.82) 0%,
+    rgba(36,89,41,.70) 100%
+  );
+}
+.auth-visual-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  color: var(--clr-white);
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-white);
+  text-decoration: none;
+}
+.auth-logo i { color: var(--clr-green-400); font-size: 1.5rem; }
+
+.auth-tagline {
+  max-width: 420px;
+}
+.auth-tagline h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  color: var(--clr-white);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.auth-tagline p {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.auth-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.auth-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--clr-white);
+  backdrop-filter: blur(4px);
+}
+.auth-pill i { color: var(--clr-green-400); }
+
+/* Right: Form Panel */
+.auth-form-panel {
+  background: var(--clr-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 52px;
+  overflow-y: auto;
+}
+
+.auth-form-header {
+  margin-bottom: 36px;
+}
+.auth-form-header h1 {
+  font-size: 1.8rem;
+  color: var(--clr-earth-800);
+  margin-bottom: 8px;
+}
+.auth-form-header p {
+  font-size: 0.93rem;
+  color: var(--clr-text-muted);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Inline form row (e.g. first + last name) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Input with icon */
+.input-icon-wrap {
+  position: relative;
+}
+.input-icon-wrap .input-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--clr-earth-400);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.input-icon-wrap .form-control {
+  padding-left: 38px;
+}
+.input-icon-wrap .input-toggle-pw {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--clr-earth-400);
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  transition: color var(--transition);
+}
+.input-icon-wrap .input-toggle-pw:hover { color: var(--clr-earth-700); }
+
+/* Password strength */
+.pw-strength-bar {
+  height: 4px;
+  background: var(--clr-border);
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.pw-strength-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0;
+  transition: width 0.3s, background 0.3s;
+}
+.pw-strength-fill.weak   { width: 25%; background: #e74c3c; }
+.pw-strength-fill.fair   { width: 50%; background: #f39c12; }
+.pw-strength-fill.good   { width: 75%; background: #f1c40f; }
+.pw-strength-fill.strong { width: 100%; background: var(--clr-green-500); }
+.pw-strength-label {
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+  margin-top: 4px;
+}
+
+/* Checkbox */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--clr-text-muted);
+}
+.check-row input[type="checkbox"] {
+  width: 16px; height: 16px;
+  margin-top: 2px;
+  accent-color: var(--clr-green-600);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.check-row a { color: var(--clr-green-600); text-decoration: underline; }
+
+/* Forgot / helper links */
+.auth-helper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.auth-helper a {
+  font-size: 0.83rem;
+  color: var(--clr-green-600);
+  text-decoration: underline;
+}
+
+/* Submit button */
+.btn-auth {
+  width: 100%;
+  justify-content: center;
+  padding: 14px;
+  font-size: 0.97rem;
+  border-radius: var(--radius-md);
+  background: var(--clr-green-600);
+  color: var(--clr-white);
+  box-shadow: 0 2px 8px rgba(47,117,53,.30);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-auth:hover {
+  background: var(--clr-green-700);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(47,117,53,.35);
+}
+.btn-auth:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  margin-block: 4px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--clr-border);
+}
+
+/* Switch link */
+.auth-switch {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--clr-text-muted);
+  margin-top: 4px;
+}
+.auth-switch a {
+  color: var(--clr-green-600);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Alert inside form */
+.auth-alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.87rem;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+}
+.auth-alert.visible { display: flex; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+  .auth-form-panel { padding: 40px 28px; justify-content: flex-start; padding-top: 48px; }
+}
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+  .auth-form-panel { padding: 32px 20px; }
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — AgroAI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="auth-page">
+      <!-- ── LEFT VISUAL PANEL ── -->
+      <div class="auth-visual">
+        <!-- Fresh produce field visual, distinct from login page -->
+        <img
+          src="../assets/fresh-vegetables.jpg"
+          alt="Fresh vegetables harvested from a farm"
+          class="auth-visual-img"
+        />
+        <div class="auth-visual-overlay"></div>
+        <div class="auth-visual-content">
+          <a href="../index.html" class="auth-logo">
+            <i class="fa-solid fa-seedling"></i>
+            AgroAI
+          </a>
+          <div class="auth-tagline">
+            <h2>Start Farming<br />Smarter Today</h2>
+            <p>
+              Join Zambian farmers already using AgroAI to make data-driven
+              planting decisions, predict their yields, and reduce crop failure
+              risks — completely free.
+            </p>
+            <div class="auth-stat-pills">
+              <span class="auth-pill">
+                <i class="fa-solid fa-users"></i>
+                Open to All Farmers
+              </span>
+              <span class="auth-pill">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure &amp; Private
+              </span>
+              <span class="auth-pill">
+                <i class="fa-solid fa-mobile-screen"></i>
+                Works on Any Device
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RIGHT FORM PANEL ── -->
+      <div class="auth-form-panel">
+        <div class="auth-form-header">
+          <h1>Create your account</h1>
+          <p>
+            Get free access to AI-powered planting recommendations and yield
+            predictions.
+          </p>
+        </div>
+
+        <div class="auth-alert alert-error" id="registerAlert" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="registerAlertMsg"
+            >Something went wrong. Please try again.</span
+          >
+        </div>
+
+        <div class="auth-alert alert-success" id="successAlert" role="alert">
+          <i class="fa-solid fa-circle-check"></i>
+          <span
+            >Account created successfully! Redirecting to your dashboard…</span
+          >
+        </div>
+
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="first_name"
+                  class="form-control"
+                  placeholder="Collins"
+                  required
+                  autocomplete="given-name"
+                />
+              </div>
+              <span class="form-error-msg" id="firstNameErr"
+                >First name is required.</span
+              >
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="last_name"
+                class="form-control"
+                placeholder="Munshya"
+                required
+                autocomplete="family-name"
+              />
+              <span class="form-error-msg" id="lastNameErr"
+                >Last name is required.</span
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                class="form-control"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <span class="form-error-msg" id="regEmailErr"
+              >Please enter a valid email address.</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone"
+              >Phone Number
+              <span style="font-weight: 400; color: var(--clr-text-muted)"
+                >(optional — for SMS alerts)</span
+              ></label
+            >
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-control"
+                placeholder="+260 97X XXX XXX"
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="region">Province / Region</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-location-dot input-icon"></i>
+              <select
+                id="region"
+                name="region"
+                class="form-control"
+                required
+                style="padding-left: 38px"
+              >
+                <option value="">Select your province…</option>
+                <option>Lusaka</option>
+                <option>Copperbelt</option>
+                <option>Eastern</option>
+                <option>Northern</option>
+                <option>Southern</option>
+                <option>Western</option>
+                <option>Central</option>
+                <option>Luapula</option>
+                <option>North-Western</option>
+                <option>Muchinga</option>
+              </select>
+            </div>
+            <span class="form-error-msg" id="regionErr"
+              >Please select your province.</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="farmerType">Farmer Type</label>
+            <select
+              id="farmerType"
+              name="farmer_type"
+              class="form-control"
+              required
+            >
+              <option value="">Select farmer type…</option>
+              <option value="smallholder">Smallholder Farmer</option>
+              <option value="commercial">Commercial Farmer</option>
+              <option value="extension">Agricultural Extension Officer</option>
+              <option value="researcher">Researcher / Academic</option>
+            </select>
+            <span class="form-error-msg" id="farmerTypeErr"
+              >Please select a farmer type.</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                class="form-control"
+                placeholder="Create a strong password"
+                required
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="input-toggle-pw"
+                id="toggleRegPw"
+                aria-label="Show/hide password"
+              >
+                <i class="fa-solid fa-eye" id="toggleRegPwIcon"></i>
+              </button>
+            </div>
+            <div class="pw-strength-bar">
+              <div class="pw-strength-fill" id="pwStrengthFill"></div>
+            </div>
+            <div class="pw-strength-label" id="pwStrengthLabel">
+              Enter a password with at least 8 characters.
+            </div>
+            <span class="form-error-msg" id="regPasswordErr"
+              >Password must be at least 8 characters.</span
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock-open input-icon"></i>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirm_password"
+                class="form-control"
+                placeholder="Repeat your password"
+                required
+                autocomplete="new-password"
+              />
+            </div>
+            <span class="form-error-msg" id="confirmPasswordErr"
+              >Passwords do not match.</span
+            >
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="agreeTerms" required />
+            <span>
+              I agree to the
+              <a href="#">Terms of Service</a> and
+              <a href="#">Privacy Policy</a>. My farm data will be kept private
+              and secure.
+            </span>
+          </label>
+          <span class="form-error-msg" id="termsErr"
+            >You must agree to the terms to continue.</span
+          >
+
+          <label class="check-row">
+            <input type="checkbox" id="smsOptIn" />
+            <span>
+              Send me planting alerts and seasonal reminders via SMS/WhatsApp.
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-auth" id="registerBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            Create Free Account
+          </button>
+
+          <div class="auth-switch">
+            Already have an account?
+            <a href="login.html">Sign in instead</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/env-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        initRegisterPage();
+      });
+    </script>
+  </body>
+</html>

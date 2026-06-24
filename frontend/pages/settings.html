@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — AgroAI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .settings-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+      }
+      .settings-card {
+        background: var(--clr-white);
+        border: 1.5px solid var(--clr-border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+      }
+      .settings-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--clr-border);
+      }
+      .settings-row:last-child {
+        border-bottom: none;
+      }
+      .settings-label {
+        font-size: 0.95rem;
+        color: var(--clr-earth-800);
+      }
+      .settings-value {
+        color: var(--clr-text-muted);
+        font-size: 0.92rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button class="hamburger-btn" id="sidebarToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="dashboard.html" class="sidebar-brand"
+        ><i class="fa-solid fa-seedling"></i> AgroAI</a
+      >
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="dashboard.html" class="sidebar-brand"
+            ><i class="fa-solid fa-seedling"></i> AgroAI</a
+          >
+        </div>
+        <nav class="sidebar-nav">
+          <span class="nav-section-label">Overview</span>
+          <a href="dashboard.html" class="sidebar-link"
+            ><i class="fa-solid fa-gauge-high"></i> Dashboard</a
+          >
+          <a href="weather.html" class="sidebar-link"
+            ><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a
+          >
+          <a href="notifications.html" class="sidebar-link"
+            ><i class="fa-solid fa-bell"></i> Notifications</a
+          >
+          <span class="nav-section-label">Advisory</span>
+          <a href="planting.html" class="sidebar-link"
+            ><i class="fa-solid fa-calendar-days"></i> Planting Times</a
+          >
+          <a href="yield.html" class="sidebar-link"
+            ><i class="fa-solid fa-chart-line"></i> Yield Prediction</a
+          >
+          <span class="nav-section-label">Farm Data</span>
+          <a href="farm-data.html" class="sidebar-link"
+            ><i class="fa-solid fa-tractor"></i> Farm Records</a
+          >
+          <a href="soil.html" class="sidebar-link"
+            ><i class="fa-solid fa-layer-group"></i> Soil Analysis</a
+          >
+          <span class="nav-section-label">Account</span>
+          <a href="profile.html" class="sidebar-link"
+            ><i class="fa-solid fa-circle-user"></i> Profile</a
+          >
+          <a href="settings.html" class="sidebar-link active"
+            ><i class="fa-solid fa-gear"></i> Settings</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarName">Collins M.</strong>
+              <span id="sidebarRole">Smallholder Farmer</span>
+            </div>
+          </div>
+          <button
+            class="sidebar-link"
+            onclick="handleLogout()"
+            style="margin-top: 4px; color: rgba(255, 150, 150, 0.7)"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <div class="topbar">
+          <div class="topbar-title">
+            <h1>Settings</h1>
+            <p>
+              Control notifications, account privacy, and regional preferences.
+            </p>
+          </div>
+          <div class="topbar-actions">
+            <button
+              class="btn btn-primary"
+              onclick="location.href = 'profile.html'"
+            >
+              <i class="fa-solid fa-user"></i> View Profile
+            </button>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3
+                style="
+                  margin-top: 0;
+                  color: var(--clr-earth-800);
+                  font-size: 1.05rem;
+                "
+              >
+                Account Settings
+              </h3>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Email Notifications</div>
+                  <div class="settings-value">
+                    Receive advisories and alerts by email.
+                  </div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  Manage
+                </button>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Language</div>
+                  <div class="settings-value">English (default)</div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  Change
+                </button>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Region Preference</div>
+                  <div class="settings-value">Lusaka</div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  Update
+                </button>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Security</div>
+                  <div class="settings-value">
+                    Two-factor authentication is not enabled.
+                  </div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  Secure
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3
+                style="
+                  margin-top: 0;
+                  color: var(--clr-earth-800);
+                  font-size: 1.05rem;
+                "
+              >
+                Support & Resources
+              </h3>
+              <p
+                style="
+                  color: var(--clr-text-muted);
+                  font-size: 0.95rem;
+                  line-height: 1.7;
+                "
+              >
+                Manage your account support requests and access farming guides
+                tailored to your region.
+              </p>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Support Request</div>
+                  <div class="settings-value">
+                    Contact the AgroAI team for help.
+                  </div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  Contact
+                </button>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">App Updates</div>
+                  <div class="settings-value">
+                    You are on the latest version.
+                  </div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  Release Notes
+                </button>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Terms</div>
+                  <div class="settings-value">
+                    Review terms and privacy settings.
+                  </div>
+                </div>
+                <button class="btn btn-secondary" style="font-size: 0.82rem">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/env-config.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

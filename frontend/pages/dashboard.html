@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AgroAI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Mobile Top Bar -->
+    <div class="mobile-topbar">
+      <button
+        class="hamburger-btn"
+        id="sidebarToggle"
+        aria-label="Open sidebar"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="dashboard.html" class="sidebar-brand">
+        <i class="fa-solid fa-seedling"></i> AgroAI
+      </a>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-shell">
+      <!-- ── SIDEBAR ── -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="dashboard.html" class="sidebar-brand">
+            <i class="fa-solid fa-seedling"></i> AgroAI
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="nav-section-label">Overview</span>
+          <a href="dashboard.html" class="sidebar-link active">
+            <i class="fa-solid fa-gauge-high"></i> Dashboard
+          </a>
+          <a href="weather.html" class="sidebar-link">
+            <i class="fa-solid fa-cloud-sun-rain"></i> Weather
+          </a>
+          <a href="notifications.html" class="sidebar-link">
+            <i class="fa-solid fa-bell"></i> Notifications
+            <span
+              class="badge badge-green"
+              style="margin-left: auto; font-size: 0.7rem; padding: 2px 8px"
+              >3</span
+            >
+          </a>
+
+          <span class="nav-section-label">Advisory</span>
+          <a href="planting.html" class="sidebar-link">
+            <i class="fa-solid fa-calendar-days"></i> Planting Times
+          </a>
+          <a href="yield.html" class="sidebar-link">
+            <i class="fa-solid fa-chart-line"></i> Yield Prediction
+          </a>
+
+          <span class="nav-section-label">Farm Data</span>
+          <a href="farm-data.html" class="sidebar-link">
+            <i class="fa-solid fa-tractor"></i> Farm Records
+          </a>
+          <a href="soil.html" class="sidebar-link">
+            <i class="fa-solid fa-layer-group"></i> Soil Analysis
+          </a>
+
+          <span class="nav-section-label">Account</span>
+          <a href="profile.html" class="sidebar-link">
+            <i class="fa-solid fa-circle-user"></i> Profile
+          </a>
+          <a href="settings.html" class="sidebar-link">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarName">Collins M.</strong>
+              <span id="sidebarRole">Smallholder Farmer</span>
+            </div>
+          </div>
+          <button
+            class="sidebar-link"
+            onclick="handleLogout()"
+            style="margin-top: 4px; color: rgba(255, 150, 150, 0.7)"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- ── MAIN CONTENT ── -->
+      <div class="main-content">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div class="topbar-title">
+            <h1>Good morning, <span id="topbarName">Collins</span></h1>
+            <p id="topbarDate">Loading…</p>
+          </div>
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="topbar-icon-btn"
+              title="Notifications"
+              onclick="location.href = 'notifications.html'"
+            >
+              <i class="fa-solid fa-bell"></i>
+              <span class="notif-dot"></span>
+            </button>
+            <button
+              type="button"
+              class="topbar-icon-btn"
+              title="Refresh weather"
+              onclick="refreshWeather()"
+            >
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+            <a href="profile.html" class="topbar-icon-btn" title="Profile">
+              <i class="fa-solid fa-circle-user"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <!-- Stats Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon icon-green">
+                <i class="fa-solid fa-wheat-awn"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value" id="statYield">—</div>
+                <div class="stat-card-label">Predicted Yield (kg/ha)</div>
+                <div class="stat-card-change change-up" id="statYieldChange">
+                  <i class="fa-solid fa-arrow-trend-up"></i> Calculating…
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-earth">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value" id="statPlanting">—</div>
+                <div class="stat-card-label">Days to Optimal Planting</div>
+                <div
+                  class="stat-card-change"
+                  id="statPlantingNote"
+                  style="color: var(--clr-text-muted)"
+                >
+                  Loading window…
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-sky">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value" id="statRainfall">—</div>
+                <div class="stat-card-label">Rainfall This Month (mm)</div>
+                <div class="stat-card-change" id="statRainfallChange">
+                  Loading…
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-amber">
+                <i class="fa-solid fa-temperature-half"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value" id="statTemp">—</div>
+                <div class="stat-card-label">Current Temperature (°C)</div>
+                <div
+                  class="stat-card-change"
+                  id="statTempNote"
+                  style="color: var(--clr-text-muted)"
+                >
+                  Loading…
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <h3>Yield Prediction Trend</h3>
+                <select
+                  id="yieldChartFilter"
+                  onchange="updateYieldChart(this.value)"
+                >
+                  <option value="monthly">Monthly</option>
+                  <option value="seasonal">Seasonal</option>
+                </select>
+              </div>
+              <canvas id="yieldChart" height="180"></canvas>
+            </div>
+            <div>
+              <!-- Weather Widget -->
+              <div class="weather-widget" id="weatherWidget">
+                <div class="weather-widget-header">
+                  <div>
+                    <div class="weather-location" id="wLocation">
+                      Lusaka, Zambia
+                    </div>
+                    <div class="weather-temp" id="wTemp">—°C</div>
+                  </div>
+                  <div class="weather-icon" id="wIcon">
+                    <i class="fa-solid fa-sun"></i>
+                  </div>
+                </div>
+                <div class="weather-desc" id="wDesc">
+                  Loading current conditions…
+                </div>
+                <div class="weather-details">
+                  <div class="weather-detail">
+                    <i class="fa-solid fa-droplet"></i>
+                    <strong id="wHumidity">—%</strong>
+                    <span>Humidity</span>
+                  </div>
+                  <div class="weather-detail">
+                    <i class="fa-solid fa-wind"></i>
+                    <strong id="wWind">— km/h</strong>
+                    <span>Wind</span>
+                  </div>
+                  <div class="weather-detail">
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <strong id="wRain">—mm</strong>
+                    <span>Rainfall</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rainfall Chart -->
+              <div class="chart-panel">
+                <div class="chart-panel-header">
+                  <h3>7-Day Rainfall Forecast</h3>
+                </div>
+                <canvas id="rainfallChart" height="180"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Planting Recommendations -->
+          <div class="data-table-wrap" style="margin-bottom: 28px">
+            <div class="table-header">
+              <h3>
+                <i
+                  class="fa-solid fa-calendar-days"
+                  style="color: var(--clr-green-500); margin-right: 8px"
+                ></i
+                >Planting Recommendations
+              </h3>
+              <a
+                href="planting.html"
+                class="btn btn-secondary"
+                style="font-size: 0.83rem; padding: 8px 16px"
+              >
+                View All <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+            <div style="padding: 20px" id="plantingRecs">
+              <div class="empty-state">
+                <i class="fa-solid fa-seedling"></i>
+                <h3>Loading recommendations…</h3>
+                <p>Fetching planting windows for your region.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Farm Records -->
+          <div class="data-table-wrap">
+            <div class="table-header">
+              <h3>
+                <i
+                  class="fa-solid fa-tractor"
+                  style="color: var(--clr-earth-500); margin-right: 8px"
+                ></i
+                >Recent Farm Records
+              </h3>
+              <a
+                href="farm-data.html"
+                class="btn btn-secondary"
+                style="font-size: 0.83rem; padding: 8px 16px"
+              >
+                Add Record <i class="fa-solid fa-plus"></i>
+              </a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Crop</th>
+                  <th>Plot (ha)</th>
+                  <th>Planting Date</th>
+                  <th>Predicted Yield</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="farmRecordsBody">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state" style="padding: 32px">
+                      <i class="fa-solid fa-inbox"></i>
+                      <h3>No farm records yet</h3>
+                      <p>
+                        Add your first farm record to start tracking yields.
+                      </p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- /page-content -->
+      </div>
+      <!-- /main-content -->
+    </div>
+    <!-- /app-shell -->
+
+    <script src="../js/env-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/dashboard.js"></script>
+  </body>
+</html>

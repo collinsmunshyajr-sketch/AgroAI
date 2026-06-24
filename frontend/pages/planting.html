@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planting Recommendations — AgroAI</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button class="hamburger-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+  <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-shell">
+  <!-- Sidebar (same as dashboard) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Overview</span>
+      <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="weather.html" class="sidebar-link"><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a>
+      <a href="notifications.html" class="sidebar-link"><i class="fa-solid fa-bell"></i> Notifications</a>
+      <span class="nav-section-label">Advisory</span>
+      <a href="planting.html" class="sidebar-link active"><i class="fa-solid fa-calendar-days"></i> Planting Times</a>
+      <a href="yield.html" class="sidebar-link"><i class="fa-solid fa-chart-line"></i> Yield Prediction</a>
+      <span class="nav-section-label">Farm Data</span>
+      <a href="farm-data.html" class="sidebar-link"><i class="fa-solid fa-tractor"></i> Farm Records</a>
+      <a href="soil.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Soil Analysis</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html" class="sidebar-link"><i class="fa-solid fa-circle-user"></i> Profile</a>
+      <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+        <div class="sidebar-user-info">
+          <strong id="sidebarName">Collins M.</strong>
+          <span id="sidebarRole">Smallholder Farmer</span>
+        </div>
+      </div>
+      <button class="sidebar-link" onclick="handleLogout()" style="color:rgba(255,150,150,.7)">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>Planting Time Recommendations</h1>
+        <p>AI-generated optimal planting windows based on weather and soil data</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" onclick="getNewRecommendation()" style="font-size:0.88rem;padding:9px 18px">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Get Recommendation
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Request Form -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <i class="fa-solid fa-sliders" style="color:var(--clr-green-600);margin-right:8px"></i>
+          Request Planting Recommendation
+        </div>
+        <form id="plantingForm">
+          <div class="form-grid form-grid-3">
+            <div class="form-group">
+              <label for="cropType">Crop Type</label>
+              <select id="cropType" name="crop_type" class="form-control" required>
+                <option value="">Select crop…</option>
+                <option value="maize">Maize</option>
+                <option value="soybeans">Soybeans</option>
+                <option value="groundnuts">Groundnuts</option>
+                <option value="sunflower">Sunflower</option>
+                <option value="cotton">Cotton</option>
+                <option value="cassava">Cassava</option>
+                <option value="sorghum">Sorghum</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="plantingLocation">Province</label>
+              <select id="plantingLocation" name="location" class="form-control" required>
+                <option value="">Select province…</option>
+                <option>Lusaka</option>
+                <option>Copperbelt</option>
+                <option>Eastern</option>
+                <option>Northern</option>
+                <option>Southern</option>
+                <option>Western</option>
+                <option>Central</option>
+                <option>Luapula</option>
+                <option>North-Western</option>
+                <option>Muchinga</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="farmSize">Farm Size (ha)</label>
+              <input type="number" id="farmSize" name="farm_size" class="form-control"
+                placeholder="e.g. 2.5" min="0.1" max="10000" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label for="soilType">Soil Type</label>
+              <select id="soilType" name="soil_type" class="form-control">
+                <option value="">Unknown / Mixed</option>
+                <option value="sandy">Sandy</option>
+                <option value="clay">Clay</option>
+                <option value="loam">Loam</option>
+                <option value="sandy_loam">Sandy Loam</option>
+                <option value="clay_loam">Clay Loam</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="soilPH">Soil pH (optional)</label>
+              <input type="number" id="soilPH" name="soil_ph" class="form-control"
+                placeholder="5.0 – 8.0" min="4.0" max="9.0" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label for="soilMoisture">Soil Moisture % (optional)</label>
+              <input type="number" id="soilMoisture" name="soil_moisture" class="form-control"
+                placeholder="0 – 100" min="0" max="100" step="1" />
+            </div>
+          </div>
+          <div style="margin-top:20px; display:flex; gap:12px;">
+            <button type="submit" class="btn btn-primary" id="plantingSubmitBtn">
+              <i class="fa-solid fa-calendar-check"></i> Get Planting Window
+            </button>
+            <button type="reset" class="btn btn-secondary">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Result Section -->
+      <div id="plantingResult" style="display:none">
+        <div class="recommendation-card rc-optimal" id="plantingResultCard">
+          <div class="rc-header">
+            <div>
+              <div class="rc-crop" id="resultCropName">Maize — Lusaka</div>
+              <div class="rc-window" id="resultWindow">
+                <i class="fa-solid fa-calendar-range"></i>
+                Optimal Window: <strong>Nov 10 – Nov 24, 2025</strong>
+              </div>
+            </div>
+            <span class="badge badge-green" id="resultStatus">OPTIMAL</span>
+          </div>
+          <p class="rc-body" id="resultBody">
+            Based on current weather forecasts, historical rainfall onset data, and soil conditions,
+            the system recommends planting maize within this window. Soil moisture is sufficient
+            and temperatures are within the optimal growing range for maize germination.
+          </p>
+          <div class="rc-meta">
+            <div class="rc-meta-item">
+              <i class="fa-solid fa-thermometer-half"></i>
+              <span id="resultTemp">Temp: 24°C avg</span>
+            </div>
+            <div class="rc-meta-item">
+              <i class="fa-solid fa-droplet"></i>
+              <span id="resultRainfall">Rainfall: 48mm expected</span>
+            </div>
+            <div class="rc-meta-item">
+              <i class="fa-solid fa-layer-group"></i>
+              <span id="resultSoil">Soil: Loam, pH 6.2</span>
+            </div>
+            <div class="rc-meta-item">
+              <i class="fa-solid fa-sun"></i>
+              <span id="resultGDD">GDD: 520 (Optimal)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confidence + Chart -->
+        <div class="charts-grid" style="margin-top:20px">
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <h3>Planting Window Confidence Over Time</h3>
+            </div>
+            <canvas id="plantingConfChart" height="200"></canvas>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <h3>Expected Growing Conditions</h3>
+            </div>
+            <canvas id="growingCondChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Recommendations Table -->
+      <div class="data-table-wrap">
+        <div class="table-header">
+          <h3>Recommendation History</h3>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Crop</th>
+              <th>Province</th>
+              <th>Planting Window</th>
+              <th>Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../js/env-config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/planting.js"></script>
+</body>
+</html>

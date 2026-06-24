@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Records — AgroAI</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <style>
+    .modal-overlay {
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,.55); z-index:500;
+      align-items:center; justify-content:center;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal-box {
+      background:var(--clr-white);
+      border-radius:var(--radius-xl);
+      padding:36px;
+      max-width:540px; width:90%;
+      box-shadow:var(--shadow-xl);
+      max-height:90vh; overflow-y:auto;
+    }
+    .modal-header {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:24px;
+    }
+    .modal-header h2 { font-size:1.2rem; font-family:var(--font-body); font-weight:700; color:var(--clr-earth-800); }
+    .modal-close { background:none; border:none; font-size:1.2rem; color:var(--clr-text-muted); cursor:pointer; }
+    .modal-close:hover { color:var(--clr-text); }
+  </style>
+</head>
+<body>
+<div class="mobile-topbar">
+  <button class="hamburger-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+  <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Overview</span>
+      <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="weather.html" class="sidebar-link"><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a>
+      <a href="notifications.html" class="sidebar-link"><i class="fa-solid fa-bell"></i> Notifications</a>
+      <span class="nav-section-label">Advisory</span>
+      <a href="planting.html" class="sidebar-link"><i class="fa-solid fa-calendar-days"></i> Planting Times</a>
+      <a href="yield.html" class="sidebar-link"><i class="fa-solid fa-chart-line"></i> Yield Prediction</a>
+      <span class="nav-section-label">Farm Data</span>
+      <a href="farm-data.html" class="sidebar-link active"><i class="fa-solid fa-tractor"></i> Farm Records</a>
+      <a href="soil.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Soil Analysis</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html" class="sidebar-link"><i class="fa-solid fa-circle-user"></i> Profile</a>
+      <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+        <div class="sidebar-user-info">
+          <strong id="sidebarName">Collins M.</strong>
+          <span id="sidebarRole">Smallholder Farmer</span>
+        </div>
+      </div>
+      <button class="sidebar-link" onclick="handleLogout()" style="color:rgba(255,150,150,.7)">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>Farm Records</h1>
+        <p>Track your plots, planting dates, and harvest outcomes</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" onclick="openAddModal()" style="font-size:0.88rem;padding:9px 18px">
+          <i class="fa-solid fa-plus"></i> Add Record
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Summary Stats -->
+      <div class="stats-grid" id="farmStats">
+        <div class="stat-card">
+          <div class="stat-card-icon icon-green"><i class="fa-solid fa-tractor"></i></div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="statTotalPlots">—</div>
+            <div class="stat-card-label">Total Plots Recorded</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon icon-earth"><i class="fa-solid fa-ruler-combined"></i></div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="statTotalArea">— ha</div>
+            <div class="stat-card-label">Total Farm Area</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon icon-sky"><i class="fa-solid fa-wheat-awn"></i></div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="statAvgYield">—</div>
+            <div class="stat-card-label">Avg Predicted Yield (kg/ha)</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon icon-amber"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="statActivePlots">—</div>
+            <div class="stat-card-label">Active Growing Plots</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Records Table -->
+      <div class="data-table-wrap">
+        <div class="table-header">
+          <h3><i class="fa-solid fa-table-list" style="color:var(--clr-earth-500);margin-right:8px"></i>All Farm Records</h3>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="text" id="searchInput" placeholder="Search crops…" class="form-control"
+              style="width:180px;padding:7px 12px;font-size:0.85rem" oninput="filterRecords(this.value)" />
+            <select id="statusFilter" class="form-control" style="padding:7px 12px;font-size:0.85rem" onchange="filterRecords()">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="harvested">Harvested</option>
+            </select>
+          </div>
+        </div>
+        <table class="data-table" id="farmTable">
+          <thead>
+            <tr>
+              <th>Crop</th>
+              <th>Plot Name</th>
+              <th>Area (ha)</th>
+              <th>Planting Date</th>
+              <th>Predicted Yield</th>
+              <th>Actual Yield</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="farmTableBody">
+            <tr><td colspan="8" style="text-align:center;padding:32px;color:var(--clr-text-muted)">Loading records…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Add Record Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-plus" style="color:var(--clr-green-600);margin-right:8px"></i>Add Farm Record</h2>
+      <button class="modal-close" onclick="closeAddModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="addRecordForm" novalidate>
+      <div class="form-grid" style="gap:16px;margin-bottom:16px">
+        <div class="form-group">
+          <label for="rCrop">Crop Type</label>
+          <select id="rCrop" class="form-control" required>
+            <option value="">Select crop…</option>
+            <option>Maize</option><option>Soybeans</option><option>Groundnuts</option>
+            <option>Sunflower</option><option>Cotton</option><option>Cassava</option><option>Sorghum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rArea">Area (ha)</label>
+          <input type="number" id="rArea" class="form-control" placeholder="e.g. 2.5" min="0.1" step="0.1" required />
+        </div>
+        <div class="form-group">
+          <label for="rPlot">Plot Name (optional)</label>
+          <input type="text" id="rPlot" class="form-control" placeholder="e.g. Plot A – North Field" />
+        </div>
+        <div class="form-group">
+          <label for="rDate">Planting Date</label>
+          <input type="date" id="rDate" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:20px">
+        <label for="rNotes">Notes (optional)</label>
+        <textarea id="rNotes" class="form-control" rows="3" style="resize:vertical" placeholder="Seed variety, input details, observations…"></textarea>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button type="submit" class="btn btn-primary" id="addRecordBtn" style="flex:1;justify-content:center">
+          <i class="fa-solid fa-floppy-disk"></i> Save Record
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="closeAddModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../js/env-config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/farm-data.js"></script>
+</body>
+</html>

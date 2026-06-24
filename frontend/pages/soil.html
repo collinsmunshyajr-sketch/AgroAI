@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soil Analysis — AgroAI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button class="hamburger-btn" id="sidebarToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="dashboard.html" class="sidebar-brand"
+        ><i class="fa-solid fa-seedling"></i> AgroAI</a
+      >
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="dashboard.html" class="sidebar-brand"
+            ><i class="fa-solid fa-seedling"></i> AgroAI</a
+          >
+        </div>
+        <nav class="sidebar-nav">
+          <span class="nav-section-label">Overview</span>
+          <a href="dashboard.html" class="sidebar-link"
+            ><i class="fa-solid fa-gauge-high"></i> Dashboard</a
+          >
+          <a href="weather.html" class="sidebar-link"
+            ><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a
+          >
+          <a href="notifications.html" class="sidebar-link"
+            ><i class="fa-solid fa-bell"></i> Notifications</a
+          >
+          <span class="nav-section-label">Advisory</span>
+          <a href="planting.html" class="sidebar-link"
+            ><i class="fa-solid fa-calendar-days"></i> Planting Times</a
+          >
+          <a href="yield.html" class="sidebar-link"
+            ><i class="fa-solid fa-chart-line"></i> Yield Prediction</a
+          >
+          <span class="nav-section-label">Farm Data</span>
+          <a href="farm-data.html" class="sidebar-link"
+            ><i class="fa-solid fa-tractor"></i> Farm Records</a
+          >
+          <a href="soil.html" class="sidebar-link active"
+            ><i class="fa-solid fa-layer-group"></i> Soil Analysis</a
+          >
+          <span class="nav-section-label">Account</span>
+          <a href="profile.html" class="sidebar-link"
+            ><i class="fa-solid fa-circle-user"></i> Profile</a
+          >
+          <a href="settings.html" class="sidebar-link"
+            ><i class="fa-solid fa-gear"></i> Settings</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarName">Collins M.</strong>
+              <span id="sidebarRole">Smallholder Farmer</span>
+            </div>
+          </div>
+          <button
+            class="sidebar-link"
+            onclick="handleLogout()"
+            style="margin-top: 4px; color: rgba(255, 150, 150, 0.7)"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <div class="topbar">
+          <div class="topbar-title">
+            <h1>Soil Analysis</h1>
+            <p>Review soil health, nutrient balance, and field conditions.</p>
+          </div>
+          <div class="topbar-actions">
+            <button
+              class="topbar-icon-btn"
+              title="Refresh soil data"
+              onclick="location.reload()"
+            >
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon icon-green">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value">6.2</div>
+                <div class="stat-card-label">Soil pH</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-earth">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value">42%</div>
+                <div class="stat-card-label">Moisture Level</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-sky">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value">Good</div>
+                <div class="stat-card-label">Nitrogen Status</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon icon-amber">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="stat-card-info">
+                <div class="stat-card-value">Balanced</div>
+                <div class="stat-card-label">Carbon Content</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <div class="table-header">
+              <h3>
+                <i
+                  class="fa-solid fa-earth-africa"
+                  style="color: var(--clr-earth-500); margin-right: 8px"
+                ></i>
+                Soil Profile Summary
+              </h3>
+              <button
+                class="btn btn-secondary"
+                onclick="location.href = 'farm-data.html'"
+                style="font-size: 0.83rem; padding: 8px 16px"
+              >
+                View Farm Records <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+            <div
+              style="
+                padding: 24px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+              "
+            >
+              <div>
+                <p style="margin-bottom: 12px; color: var(--clr-text-muted)">
+                  Soil health is essential for strong yields. Monitor these key
+                  values and take corrective steps where needed.
+                </p>
+                <ul
+                  style="
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    color: var(--clr-text);
+                    font-size: 0.95rem;
+                    line-height: 1.8;
+                  "
+                >
+                  <li>
+                    <strong>pH Range:</strong> 6.0 - 6.5 is ideal for maize and
+                    soybeans.
+                  </li>
+                  <li>
+                    <strong>Moisture:</strong> Keep soil moisture above 35%
+                    during crop establishment.
+                  </li>
+                  <li>
+                    <strong>Nitrogen:</strong> Maintain a balanced nitrogen
+                    level for healthy growth.
+                  </li>
+                  <li>
+                    <strong>Organic Matter:</strong> Build soil carbon with
+                    compost and cover crops.
+                  </li>
+                </ul>
+              </div>
+              <div
+                style="
+                  background: var(--clr-surface);
+                  border: 1px solid var(--clr-border);
+                  border-radius: var(--radius-lg);
+                  padding: 20px;
+                "
+              >
+                <h4
+                  style="
+                    margin-top: 0;
+                    font-size: 1rem;
+                    color: var(--clr-earth-800);
+                  "
+                >
+                  Soil Diagnostics
+                </h4>
+                <div
+                  style="
+                    display: grid;
+                    gap: 12px;
+                    margin-top: 16px;
+                    font-size: 0.92rem;
+                    color: var(--clr-text-muted);
+                  "
+                >
+                  <div><strong>Texture:</strong> Loam</div>
+                  <div><strong>Potassium:</strong> Adequate</div>
+                  <div><strong>Phosphorus:</strong> Moderate</div>
+                  <div><strong>Organic Matter:</strong> 4.8%</div>
+                  <div>
+                    <strong>Suggested Action:</strong> Apply compost and rotate
+                    with legumes.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/env-config.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

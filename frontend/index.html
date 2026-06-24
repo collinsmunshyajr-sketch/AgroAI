@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroAI — AI-Powered Agricultural Advisory System</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ── NAVIGATION ── -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+          <i class="fa-solid fa-seedling"></i>
+          <span>AgroAI</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a href="pages/login.html" class="btn btn-outline-nav">Sign In</a>
+          </li>
+          <li>
+            <a href="pages/register.html" class="btn btn-primary-nav"
+              >Get Started</a
+            >
+          </li>
+        </ul>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <!-- Unsplash aerial farm photo -->
+        <img
+          src="assets/landing-hero.jpg"
+          alt="Illustrated agricultural farmland at sunrise"
+          class="hero-img"
+          loading="eager"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content container">
+        <div class="hero-badge">
+          <i class="fa-solid fa-microchip"></i>
+          AI-Powered Advisory System
+        </div>
+        <h1 class="hero-title">
+          Smarter Farming<br />Starts with
+          <span class="accent">Better Data</span>
+        </h1>
+        <p class="hero-subtitle">
+          AgroAI combines machine learning, real-time weather analysis, and soil
+          intelligence to recommend optimal planting times and predict crop
+          yields — empowering Zambian farmers to make confident, data-driven
+          decisions.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/register.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-rocket"></i> Start for Free
+          </a>
+          <a href="#features" class="btn btn-ghost btn-lg">
+            <i class="fa-solid fa-circle-play"></i> Learn More
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>87%</strong>
+            <span>Yield Prediction Accuracy</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>88%</strong>
+            <span>Planting Agreement with Experts</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>4.4/5</strong>
+            <span>Farmer Satisfaction Score</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <a href="#features" aria-label="Scroll down">
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Core Capabilities</span>
+          <h2 class="section-title">Everything a Farmer Needs</h2>
+          <p class="section-desc">
+            An integrated platform delivering intelligent agricultural guidance
+            through multiple accessible channels.
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card featured">
+            <div class="feature-icon">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h3>Optimal Planting Time</h3>
+            <p>
+              Receive precise, region-specific planting windows based on
+              real-time weather forecasts, historical rainfall patterns, and
+              soil moisture thresholds. Know exactly when to plant — not just
+              the season.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fa-solid fa-check"></i> 7-day weather integration
+              </li>
+              <li>
+                <i class="fa-solid fa-check"></i> Crop-specific degree-day
+                analysis
+              </li>
+              <li><i class="fa-solid fa-check"></i> Regional customisation</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Yield Prediction</h3>
+            <p>
+              Our Gradient Boosting ML model analyses rainfall, temperature,
+              soil pH, fertiliser use, and historical data to forecast expected
+              yields with R² = 0.87 accuracy.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fa-solid fa-check"></i> Machine learning powered
+              </li>
+              <li><i class="fa-solid fa-check"></i> Multiple crop varieties</li>
+              <li><i class="fa-solid fa-check"></i> Confidence intervals</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-cloud-sun-rain"></i>
+            </div>
+            <h3>Weather Intelligence</h3>
+            <p>
+              Live weather data from OpenWeatherMap feeds into every
+              recommendation. Track rainfall totals, humidity levels, and
+              temperature trends that affect your growing season.
+            </p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-check"></i> Real-time conditions</li>
+              <li><i class="fa-solid fa-check"></i> 7-day forecasts</li>
+              <li><i class="fa-solid fa-check"></i> Historical comparisons</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3>Soil Analysis</h3>
+            <p>
+              Log and track soil health indicators including pH, moisture
+              content, nutrient levels, and texture type. The system correlates
+              soil data with yield outcomes over time.
+            </p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-check"></i> Fertility tracking</li>
+              <li><i class="fa-solid fa-check"></i> Moisture monitoring</li>
+              <li><i class="fa-solid fa-check"></i> pH trend analysis</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <h3>Multi-Channel Access</h3>
+            <p>
+              Access AgroAI via Web &amp; mobile browser
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3>Smart Notifications</h3>
+            <p>
+              Proactive alerts keep you informed before conditions change.
+              Receive planting window reminders, weather warnings, and yield
+              update notifications at the right time.
+            </p>
+            <ul class="feature-list">
+              <li><i class="fa-solid fa-check"></i> Planting alerts</li>
+              <li><i class="fa-solid fa-check"></i> Weather warnings</li>
+              <li><i class="fa-solid fa-check"></i> Seasonal summaries</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BENEFITS ── -->
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <div class="benefits-inner">
+          <div class="benefits-visual">
+            <img
+              src="assets/farmer-field.jpg"
+              alt="Agricultural field illustration"
+              loading="lazy"
+            />
+            <div class="benefits-badge">
+              <i class="fa-solid fa-award"></i>
+              <div>
+                <strong>Trusted System</strong>
+                <span>Validated by Extension Officers</span>
+              </div>
+            </div>
+          </div>
+          <div class="benefits-content">
+            <span class="section-label">Why AgroAI</span>
+            <h2 class="section-title">
+              Built for the Realities of Zambian Farming
+            </h2>
+            <p class="section-desc">
+              Unlike global platforms, AgroAI is trained and calibrated on
+              Zambian climate data, soil types, and smallholder farming
+              practices — making every recommendation locally relevant.
+            </p>
+            <div class="benefits-list">
+              <div class="benefit-item">
+                <div class="benefit-icon">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <h4>Reduce Crop Failure Risk</h4>
+                  <p>
+                    Data-driven planting windows reduce the uncertainty that
+                    leads to late planting and missed growing seasons.
+                  </p>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon">
+                  <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+                <div>
+                  <h4>Improve Yield Outcomes</h4>
+                  <p>
+                    Farmers who plant at the right time, with the right inputs,
+                    consistently achieve better harvests. Our model helps plan
+                    for that.
+                  </p>
+                </div>
+              </div>
+              <div class="benefit-item">
+                <div class="benefit-icon">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                  <h4>Complement Extension Services</h4>
+                  <p>
+                    AgroAI doesn't replace extension officers — it amplifies
+                    their impact, reaching more farmers with consistent,
+                    expert-aligned advice.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">About the System</span>
+          <h2 class="section-title">Technology Grounded in Agriculture</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon"><i class="fa-solid fa-brain"></i></div>
+            <h3>Machine Learning Core</h3>
+            <p>
+              A Gradient Boosting Regressor trained on 2,500+ Zambian farm
+              records (2015–2024) identifies patterns in rainfall, temperature,
+              soil conditions, and historical yields to generate accurate
+              forecasts.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Reliable Data Foundation</h3>
+            <p>
+              Weather data via OpenWeatherMap. Soil records from field surveys.
+              Historical crop data from Zambian agricultural research. Every
+              input is validated and cleaned before reaching the model.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i class="fa-solid fa-lock"></i></div>
+            <h3>Secure & Private</h3>
+            <p>
+              JWT-based authentication protects every account. Farm data belongs
+              to the farmer — never shared without consent. HTTPS-encrypted
+              communications throughout.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <h3>Continuously Improving</h3>
+            <p>
+              The system learns from new seasonal data. As more farmers use
+              AgroAI, prediction accuracy improves for everyone through
+              aggregated, anonymised model refinement.
+            </p>
+          </div>
+        </div>
+        <div class="about-tech">
+          <span class="tech-label">Built with</span>
+          <div class="tech-tags">
+            <span>Python</span><span>FastAPI</span><span>Scikit-learn</span>
+            <span>SQLite</span><span>JavaScript</span><span>Chart.js</span>
+            <span>OpenWeatherMap</span><span>JWT Auth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-inner">
+          <div class="contact-info">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">Get in Touch</h2>
+            <p>
+              Whether you're a farmer, extension officer, researcher, or
+              policymaker, we'd love to hear from you. AgroAI is developed in
+              Zambia, for Zambia.
+            </p>
+            <div class="contact-details">
+              <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span
+                  >Zambia University College of Technology, Ndola, Zambia</span
+                >
+              </div>
+              <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>support@agroai.zm</span>
+              </div>
+              <div class="contact-item">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>+260 97X XXX XXX (WhatsApp)</span>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cName">Full Name</label>
+              <input
+                type="text"
+                id="cName"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email Address</label>
+              <input
+                type="email"
+                id="cEmail"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="cRole">I am a</label>
+              <select id="cRole" name="role">
+                <option value="">Select your role…</option>
+                <option>Smallholder Farmer</option>
+                <option>Commercial Farmer</option>
+                <option>Agricultural Extension Officer</option>
+                <option>Researcher / Academic</option>
+                <option>Policymaker</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Message</label>
+              <textarea
+                id="cMsg"
+                name="message"
+                rows="4"
+                placeholder="How can we help?"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <p class="form-note" id="formNote"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="nav-brand">
+              <i class="fa-solid fa-seedling"></i>
+              <span>AgroAI</span>
+            </a>
+            <p>
+              AI-powered agricultural advisory system empowering Zambian farmers
+              with planting time recommendations and yield predictions.
+            </p>
+            <p class="footer-credit">
+              A project by Munshya Collins · Zambia University College of
+              Technology
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="pages/login.html">Sign In</a></li>
+              <li><a href="pages/register.html">Create Account</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#about">About</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">API Reference</a></li>
+              <li><a href="#">SMS Guide</a></li>
+              <li><a href="#contact">Support</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Use</a></li>
+              <li><a href="#">Data Security</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 AgroAI — Zambia University College of Technology. All
+            rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/env-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/landing.js"></script>
+  </body>
+</html>

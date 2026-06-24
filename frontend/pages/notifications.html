@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — AgroAI</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="mobile-topbar">
+  <button class="hamburger-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+  <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Overview</span>
+      <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="weather.html" class="sidebar-link"><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a>
+      <a href="notifications.html" class="sidebar-link active"><i class="fa-solid fa-bell"></i> Notifications</a>
+      <span class="nav-section-label">Advisory</span>
+      <a href="planting.html" class="sidebar-link"><i class="fa-solid fa-calendar-days"></i> Planting Times</a>
+      <a href="yield.html" class="sidebar-link"><i class="fa-solid fa-chart-line"></i> Yield Prediction</a>
+      <span class="nav-section-label">Farm Data</span>
+      <a href="farm-data.html" class="sidebar-link"><i class="fa-solid fa-tractor"></i> Farm Records</a>
+      <a href="soil.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Soil Analysis</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html" class="sidebar-link"><i class="fa-solid fa-circle-user"></i> Profile</a>
+      <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+        <div class="sidebar-user-info">
+          <strong id="sidebarName">Collins M.</strong>
+          <span id="sidebarRole">Smallholder Farmer</span>
+        </div>
+      </div>
+      <button class="sidebar-link" onclick="handleLogout()" style="color:rgba(255,150,150,.7)">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>Notifications</h1>
+        <p>Planting alerts, weather warnings, and system updates</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" onclick="markAllRead()" style="font-size:0.85rem;padding:8px 16px">
+          <i class="fa-solid fa-check-double"></i> Mark All Read
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="notif-panel" id="notifPanel">
+        <div class="empty-state" style="padding:48px">
+          <i class="fa-solid fa-bell-slash"></i>
+          <h3>Loading notifications…</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/env-config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  requireAuth();
+  populateSidebarUser();
+  await loadNotifications();
+});
+
+async function loadNotifications() {
+  const panel = document.getElementById('notifPanel');
+  const notifs = await fetchNotifications();
+
+  if (!notifs?.length) {
+    panel.innerHTML = `<div class="empty-state" style="padding:48px">
+      <i class="fa-solid fa-bell-slash"></i>
+      <h3>No notifications yet</h3>
+      <p>You'll receive alerts about planting windows, weather, and yield updates here.</p>
+    </div>`;
+    return;
+  }
+
+  const iconMap = { info:'fa-circle-info', warning:'fa-triangle-exclamation', success:'fa-circle-check', alert:'fa-bell' };
+  const colorMap= { info:'var(--clr-sky-600)', warning:'#f39c12', success:'var(--clr-green-600)', alert:'#e74c3c' };
+
+  panel.innerHTML = notifs.map(n => `
+    <div class="notif-item ${n.unread ? 'unread' : ''}" id="notif-${n.id}">
+      <div class="notif-dot-mark"></div>
+      <div style="flex:1">
+        <strong class="notif-content" style="display:block;font-size:0.9rem;color:var(--clr-earth-800);margin-bottom:3px">
+          ${n.title}
+        </strong>
+        <span style="font-size:0.83rem;color:var(--clr-text-muted);line-height:1.5">${n.body}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0">
+        <span class="notif-time">${n.time}</span>
+        ${n.unread ? `<button onclick="markRead(${n.id})" style="font-size:0.75rem;color:var(--clr-green-600);background:none;border:none;cursor:pointer;text-decoration:underline">Mark read</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+async function markRead(id) {
+  try { await api.put(`/notifications/${id}/read`); } catch {}
+  const el = document.getElementById(`notif-${id}`);
+  if (el) {
+    el.classList.remove('unread');
+    el.querySelector('button')?.remove();
+  }
+}
+
+async function markAllRead() {
+  try { await api.put('/notifications/read-all'); } catch {}
+  document.querySelectorAll('.notif-item.unread').forEach(el => {
+    el.classList.remove('unread');
+    el.querySelector('button')?.remove();
+  });
+}
+</script>
+</body>
+</html>

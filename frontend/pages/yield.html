@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yield Prediction — AgroAI</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <button class="hamburger-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+  <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-brand"><i class="fa-solid fa-seedling"></i> AgroAI</a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Overview</span>
+      <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a href="weather.html" class="sidebar-link"><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a>
+      <a href="notifications.html" class="sidebar-link"><i class="fa-solid fa-bell"></i> Notifications</a>
+      <span class="nav-section-label">Advisory</span>
+      <a href="planting.html" class="sidebar-link"><i class="fa-solid fa-calendar-days"></i> Planting Times</a>
+      <a href="yield.html" class="sidebar-link active"><i class="fa-solid fa-chart-line"></i> Yield Prediction</a>
+      <span class="nav-section-label">Farm Data</span>
+      <a href="farm-data.html" class="sidebar-link"><i class="fa-solid fa-tractor"></i> Farm Records</a>
+      <a href="soil.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Soil Analysis</a>
+      <span class="nav-section-label">Account</span>
+      <a href="profile.html" class="sidebar-link"><i class="fa-solid fa-circle-user"></i> Profile</a>
+      <a href="settings.html" class="sidebar-link"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+        <div class="sidebar-user-info">
+          <strong id="sidebarName">Collins M.</strong>
+          <span id="sidebarRole">Smallholder Farmer</span>
+        </div>
+      </div>
+      <button class="sidebar-link" onclick="handleLogout()" style="color:rgba(255,150,150,.7)">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>Crop Yield Prediction</h1>
+        <p>Machine learning model trained on Zambian agricultural data (R² = 0.87)</p>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ML Model Info Banner -->
+      <div class="alert alert-info" style="margin-bottom:24px">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Gradient Boosting Regressor Model</strong> — Trained on 2,500+ Zambian farm records (2015–2024).
+          Primary predictors: rainfall (0.32), soil moisture (0.24), temperature (0.18).
+          Average error: ±312 kg/ha (MAPE 11.3%).
+        </div>
+      </div>
+
+      <!-- Prediction Form -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <i class="fa-solid fa-flask" style="color:var(--clr-green-600);margin-right:8px"></i>
+          Yield Prediction Inputs
+        </div>
+        <form id="yieldForm">
+          <div class="form-grid form-grid-3">
+            <div class="form-group">
+              <label for="yCrop">Crop</label>
+              <select id="yCrop" name="crop_type" class="form-control" required>
+                <option value="">Select crop…</option>
+                <option value="maize">Maize</option>
+                <option value="soybeans">Soybeans</option>
+                <option value="groundnuts">Groundnuts</option>
+                <option value="sunflower">Sunflower</option>
+                <option value="cotton">Cotton</option>
+                <option value="cassava">Cassava</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="yRegion">Province</label>
+              <select id="yRegion" name="region" class="form-control" required>
+                <option value="">Select province…</option>
+                <option>Lusaka</option>
+                <option>Copperbelt</option>
+                <option>Eastern</option>
+                <option>Northern</option>
+                <option>Southern</option>
+                <option>Western</option>
+                <option>Central</option>
+                <option>Luapula</option>
+                <option>North-Western</option>
+                <option>Muchinga</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="yFarmSize">Farm Area (ha)</label>
+              <input type="number" id="yFarmSize" name="farm_size" class="form-control"
+                placeholder="e.g. 2.5" min="0.1" max="10000" step="0.1" required />
+            </div>
+            <div class="form-group">
+              <label for="yRainfall">Expected Rainfall (mm)</label>
+              <input type="number" id="yRainfall" name="rainfall_mm" class="form-control"
+                placeholder="e.g. 750" min="0" max="3000" required />
+            </div>
+            <div class="form-group">
+              <label for="yTemp">Avg Growing Temp (°C)</label>
+              <input type="number" id="yTemp" name="avg_temp" class="form-control"
+                placeholder="e.g. 24" min="0" max="50" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="ySoilPH">Soil pH</label>
+              <input type="number" id="ySoilPH" name="soil_ph" class="form-control"
+                placeholder="5.0 – 7.5" min="4.0" max="9.0" step="0.1" required />
+            </div>
+            <div class="form-group">
+              <label for="ySoilMoisture">Soil Moisture (%)</label>
+              <input type="number" id="ySoilMoisture" name="soil_moisture" class="form-control"
+                placeholder="0 – 100" min="0" max="100" required />
+            </div>
+            <div class="form-group">
+              <label for="yFertilizer">Fertilizer Applied (kg/ha)</label>
+              <input type="number" id="yFertilizer" name="fertilizer_kg_ha" class="form-control"
+                placeholder="e.g. 200" min="0" max="1000" required />
+            </div>
+            <div class="form-group">
+              <label for="ySeason">Growing Season</label>
+              <select id="ySeason" name="season" class="form-control">
+                <option value="main">Main Season (Oct–Mar)</option>
+                <option value="winter">Winter Crop (Apr–Sep)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:20px; display:flex; gap:12px;">
+            <button type="submit" class="btn btn-primary" id="yieldSubmitBtn">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Yield
+            </button>
+            <button type="reset" class="btn btn-secondary">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Result -->
+      <div id="yieldResult" style="display:none">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-bottom:24px">
+          <div class="stat-card">
+            <div class="stat-card-icon icon-green"><i class="fa-solid fa-wheat-awn"></i></div>
+            <div class="stat-card-info">
+              <div class="stat-card-value" id="yieldKgHa">—</div>
+              <div class="stat-card-label">Predicted Yield (kg/ha)</div>
+              <div class="stat-card-change" id="yieldRating">—</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon icon-earth"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="stat-card-info">
+              <div class="stat-card-value" id="yieldTotal">—</div>
+              <div class="stat-card-label">Total Expected Yield (kg)</div>
+              <div class="stat-card-change change-up" id="yieldTotalNote">For your farm area</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon icon-sky"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-card-info">
+              <div class="stat-card-value" id="yieldConfidence">—</div>
+              <div class="stat-card-label">Model Confidence</div>
+              <div class="stat-card-change" style="color:var(--clr-text-muted)" id="yieldMAPE">±11.3% MAPE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <h3>Yield Prediction vs Historical Average</h3>
+            </div>
+            <canvas id="yieldCompChart" height="220"></canvas>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <h3>Feature Importance</h3>
+            </div>
+            <canvas id="featureChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="form-section" style="margin-top:24px">
+          <div class="form-section-title">Yield Improvement Recommendations</div>
+          <div id="yieldAdvice"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../js/env-config.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/yield.js"></script>
+</body>
+</html>

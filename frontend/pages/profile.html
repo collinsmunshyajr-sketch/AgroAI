@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile — AgroAI</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+      }
+      .profile-card {
+        background: var(--clr-white);
+        border: 1.5px solid var(--clr-border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+      }
+      .profile-field {
+        margin-bottom: 18px;
+      }
+      .profile-field strong {
+        display: block;
+        color: var(--clr-earth-800);
+        margin-bottom: 6px;
+      }
+      .profile-field span {
+        color: var(--clr-text-muted);
+        font-size: 0.94rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-topbar">
+      <button class="hamburger-btn" id="sidebarToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="dashboard.html" class="sidebar-brand"
+        ><i class="fa-solid fa-seedling"></i> AgroAI</a
+      >
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="dashboard.html" class="sidebar-brand"
+            ><i class="fa-solid fa-seedling"></i> AgroAI</a
+          >
+        </div>
+        <nav class="sidebar-nav">
+          <span class="nav-section-label">Overview</span>
+          <a href="dashboard.html" class="sidebar-link"
+            ><i class="fa-solid fa-gauge-high"></i> Dashboard</a
+          >
+          <a href="weather.html" class="sidebar-link"
+            ><i class="fa-solid fa-cloud-sun-rain"></i> Weather</a
+          >
+          <a href="notifications.html" class="sidebar-link"
+            ><i class="fa-solid fa-bell"></i> Notifications</a
+          >
+          <span class="nav-section-label">Advisory</span>
+          <a href="planting.html" class="sidebar-link"
+            ><i class="fa-solid fa-calendar-days"></i> Planting Times</a
+          >
+          <a href="yield.html" class="sidebar-link"
+            ><i class="fa-solid fa-chart-line"></i> Yield Prediction</a
+          >
+          <span class="nav-section-label">Farm Data</span>
+          <a href="farm-data.html" class="sidebar-link"
+            ><i class="fa-solid fa-tractor"></i> Farm Records</a
+          >
+          <a href="soil.html" class="sidebar-link"
+            ><i class="fa-solid fa-layer-group"></i> Soil Analysis</a
+          >
+          <span class="nav-section-label">Account</span>
+          <a href="profile.html" class="sidebar-link active"
+            ><i class="fa-solid fa-circle-user"></i> Profile</a
+          >
+          <a href="settings.html" class="sidebar-link"
+            ><i class="fa-solid fa-gear"></i> Settings</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="sidebar-avatar" id="sidebarAvatar">MC</div>
+            <div class="sidebar-user-info">
+              <strong id="sidebarName">Collins M.</strong>
+              <span id="sidebarRole">Smallholder Farmer</span>
+            </div>
+          </div>
+          <button
+            class="sidebar-link"
+            onclick="handleLogout()"
+            style="margin-top: 4px; color: rgba(255, 150, 150, 0.7)"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <div class="topbar">
+          <div class="topbar-title">
+            <h1>Profile</h1>
+            <p>Manage your account details and update your farming profile.</p>
+          </div>
+          <div class="topbar-actions">
+            <button
+              class="btn btn-primary"
+              onclick="
+                document
+                  .getElementById('editProfileForm')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              <i class="fa-solid fa-pen"></i> Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <div class="page-content">
+          <div class="profile-grid">
+            <div class="profile-card">
+              <h3
+                style="
+                  margin-top: 0;
+                  color: var(--clr-earth-800);
+                  font-size: 1.05rem;
+                "
+              >
+                Personal Information
+              </h3>
+              <div class="profile-field">
+                <strong>Full Name</strong>
+                <span id="profileFullName">Loading…</span>
+              </div>
+              <div class="profile-field">
+                <strong>Email</strong>
+                <span id="profileEmail">Loading…</span>
+              </div>
+              <div class="profile-field">
+                <strong>Region</strong>
+                <span id="profileRegion">Loading…</span>
+              </div>
+              <div class="profile-field">
+                <strong>Farmer Type</strong>
+                <span id="profileType">Loading…</span>
+              </div>
+              <div class="profile-field">
+                <strong>Member Since</strong>
+                <span id="profileMemberSince">Loading…</span>
+              </div>
+            </div>
+
+            <div class="profile-card">
+              <h3
+                style="
+                  margin-top: 0;
+                  color: var(--clr-earth-800);
+                  font-size: 1.05rem;
+                "
+              >
+                Account Details
+              </h3>
+              <div class="profile-field">
+                <strong>Account Status</strong>
+                <span>Active</span>
+              </div>
+              <div class="profile-field">
+                <strong>Last Login</strong>
+                <span id="profileLastLogin">Loading…</span>
+              </div>
+              <div class="profile-field">
+                <strong>Preferred Location</strong>
+                <span id="profilePreferredLocation">Loading…</span>
+              </div>
+              <div class="profile-field">
+                <strong>Support</strong>
+                <span
+                  ><a
+                    href="mailto:support@agroai.example.com"
+                    style="color: var(--clr-green-700); text-decoration: none"
+                    >support@agroai.example.com</a
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="data-table-wrap"
+            id="editProfileForm"
+            style="margin-top: 28px"
+          >
+            <div class="table-header">
+              <h3>
+                <i
+                  class="fa-solid fa-user-gear"
+                  style="color: var(--clr-earth-500); margin-right: 8px"
+                ></i
+                >Edit Profile
+              </h3>
+            </div>
+            <div style="padding: 24px; color: var(--clr-text-muted)">
+              <p>
+                This page is a profile summary for your user account. For now,
+                profile edits are managed in your account settings and
+                registration flow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/env-config.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const user = getUser();
+        if (!user) return;
+        const fullName =
+          `${user.first_name || "Farmer"} ${user.last_name || ""}`.trim();
+        document.getElementById("profileFullName").textContent =
+          fullName || "N/A";
+        document.getElementById("profileEmail").textContent =
+          user.email || "Not set";
+        document.getElementById("profileRegion").textContent =
+          user.region || "Not set";
+        document.getElementById("profileType").textContent = formatRole(
+          user.farmer_type,
+        );
+        document.getElementById("profileMemberSince").textContent =
+          user.created_at
+            ? new Date(user.created_at).toLocaleDateString("en-ZM")
+            : "N/A";
+        document.getElementById("profileLastLogin").textContent =
+          user.last_login
+            ? new Date(user.last_login).toLocaleString("en-ZM")
+            : "N/A";
+        document.getElementById("profilePreferredLocation").textContent =
+          user.region || "Not set";
+      });
+    </script>
+  </body>
+</html>
